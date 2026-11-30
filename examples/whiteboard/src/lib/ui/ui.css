@@ -107,6 +107,7 @@
 		color 140ms;
 }
 .wb-item svg {
+	flex: none;
 	width: 18px;
 	height: 18px;
 }
@@ -416,11 +417,18 @@
 	font-variant-numeric: tabular-nums;
 }
 
-/* A page's name in its bar: cut short when it is long. */
+/* A page's name in its bar: cut short when it is long, and sooner where the bar gets less room
+   than it asks for (a phone, with controls beside the page menu). The field to rename the page
+   gives way the same way. */
 .wb-name {
 	max-width: 160px;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+.wb-item:has(> .wb-name),
+.wb-field {
+	flex-shrink: 1;
+	min-width: 0;
 }
 
 /* A finger needs more room than a pointer: 44px to touch around the 36px controls, and taller

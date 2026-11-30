@@ -167,6 +167,17 @@
 		display: flex;
 		align-items: flex-start;
 		gap: 8px;
+		/* The corner ends where the board does. */
+		max-width: calc(100% - 24px);
+	}
+	/* When the corner runs out of room the page menu gives way, its name cut short; what an app
+	   puts beside it keeps its size. */
+	.top-left > :global(*) {
+		flex: none;
+	}
+	.top-left > :global(:first-child) {
+		flex: 0 1 auto;
+		min-width: 0;
 	}
 	.top-right {
 		top: 12px;
@@ -191,6 +202,10 @@
 	/* A narrow board (a phone): the tools get the bottom edge to themselves and scroll sideways.
 	   Zooming is a pinch there, and the map would cover the page it shows. */
 	@container (max-width: 599px) {
+		/* The style panel is a button in the other corner there: this corner ends before it. */
+		.top-left {
+			max-width: calc(100% - var(--wb-size) - 40px);
+		}
 		.bottom-left,
 		.bottom-right {
 			display: none;
