@@ -1,0 +1,1 @@
+import{I as e,Mt as t,Nt as n,X as r,Z as i,bt as a}from"../chunks/DcWDhO9l.js";import{t as o}from"../chunks/DxtYBH4k.js";function s(s,c){n(c,!0),o(s,{children:(t,n)=>{var o=i(),s=a(o);e(s,()=>c.data.html),r(t,o)},$$slots:{default:!0}}),t()}export{s as component};
