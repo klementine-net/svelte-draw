@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.2 (2026-12-06)
+
+- **Pictures work in a built app.** `toSvg` and `toPng` failed where a font of the canvas is
+  named in double quotes, which is what a build's CSS minifier writes. Font files are now asked
+  for where their style sheet says they are, not from the page's address, so a picture carries
+  the fonts it is drawn with.
+- **An asset store can keep names instead of links.** `AssetStore.resolve` says what an image is
+  shown from, so a document can hold your app's own name for a file. `upload` may answer
+  undefined for a file that was not stored: nothing is added then.
+- **An image keeps its proportions** when it is resized. An image whose file does not load shows
+  its empty place instead of the browser's broken picture.
+- **Images that are kept elsewhere are in the picture.** With an asset store that answers links,
+  `toSvg` and `toPng` left the images out; now their files go into the picture.
+
 ## 0.1.1 (2026-11-26)
 
 - **A new home, no change to the code.** The repository is
