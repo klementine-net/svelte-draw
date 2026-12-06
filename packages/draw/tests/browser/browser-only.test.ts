@@ -136,6 +136,38 @@ test('a picture in the dark scheme, without a ground, of chosen shapes, at anoth
 	expect(drawn()).toBe(2);
 });
 
+test('a font named in double quotes, and files named from a style sheet elsewhere', async () => {
+	// What a build makes of a style sheet: its quotes are double, and its files are named as seen
+	// from the folder it lies in.
+	const asked: string[] = [];
+	const real = window.fetch;
+	window.fetch = async (input, init) => {
+		const url = String(input);
+		if (!url.endsWith('.woff2')) return real(input, init);
+		asked.push(url);
+		return new Response(new Blob(['font'], { type: 'font/woff2' }));
+	};
+	const style = document.createElement('style');
+	style.textContent = `@font-face { font-family: "Odd & <Sons>"; src: url("./files/odd.woff2"); }
+		.kd-root { --kd-font-hand: "Odd & <Sons>", cursive !important; }
+		.kd-text { &:hover { color: red; } }`;
+	document.head.append(style);
+	try {
+		const { editor, root, drawn } = await board();
+		editor.createShape({ kind: 'text', x: 0, y: 0, props: { text: 'Words', w: 100, h: 40 } });
+		await expect.poll(drawn).toBe(1);
+		const { svg } = (await toSvg(editor, root()))!;
+		const read = new DOMParser().parseFromString(svg, 'image/svg+xml');
+		expect(read.querySelector('parsererror')?.textContent).toBeUndefined();
+		expect(read.querySelector('div')!.getAttribute('style')).toContain('"Odd & <Sons>"');
+		expect(asked).toEqual([new URL('./files/odd.woff2', document.baseURI).href]);
+		expect((await toPng(editor, root()))!.type).toBe('image/png');
+	} finally {
+		window.fetch = real;
+		style.remove();
+	}
+});
+
 test('nothing to draw makes no picture', async () => {
 	const { editor, root } = await board();
 	expect(await toSvg(editor, root())).toBeUndefined();
@@ -294,6 +326,61 @@ test('a pasted or dropped picture file becomes an image, with its file in the do
 	// Where it was dropped: its middle is under the pointer.
 	expect([second.x + 20, second.y + 15]).toEqual([400, 300]);
 	expect(assets()).toHaveLength(2);
+});
+
+test('a store that keeps names says what they are shown from; what is not stored is not added', async () => {
+	const files = new Map<string, string>();
+	const editor = new Editor({
+		plugins: defaultPlugins,
+		assets: {
+			upload: async (file) => {
+				if (files.size > 0) return undefined;
+				files.set('cat', URL.createObjectURL(file));
+				return 'name:cat';
+			},
+			resolve: (src) => files.get(src.replace('name:', ''))
+		}
+	});
+	const screen = await render(Board, { editor });
+	await editor.addFiles([await pictureFile(), await pictureFile()], { x: 100, y: 100 });
+	expect(editor.getShapes()).toHaveLength(1);
+	const asset = editor.store.get(editor.getShapes()[0].props.assetId) as AssetRecord;
+	expect(asset.src).toBe('name:cat');
+	const images = () => screen.container.querySelectorAll<HTMLImageElement>('img.kd-image');
+	expect(images()).toHaveLength(1);
+	expect(images()[0].src).toBe(files.get('cat'));
+	// A name the store does not know, and an address that does not answer: its place, empty.
+	for (const src of ['name:dog', 'name:cat']) {
+		files.set('cat', 'blob:nothing');
+		editor.store.put([{ ...asset, src }]);
+		await expect.poll(() => images().length).toBe(0);
+		expect(screen.container.querySelectorAll('.kd-image-missing')).toHaveLength(1);
+	}
+	expect(screen.container.querySelector('.kd-image-missing')!.getAttribute('aria-label')).toBe(
+		'square.png'
+	);
+});
+
+test('a picture of the canvas holds the images that are kept elsewhere', async () => {
+	const links: string[] = [];
+	const editor = new Editor({
+		plugins: defaultPlugins,
+		assets: {
+			upload: async (file) => {
+				links.push(URL.createObjectURL(file));
+				return links[0];
+			}
+		}
+	});
+	const screen = await render(Board, { editor });
+	await editor.addFiles([await pictureFile()], { x: 100, y: 100 });
+	const root = screen.container.querySelector<HTMLElement>('.kd-root')!;
+	const svg = await toSvg(editor, root);
+	expect(svg!.svg).not.toContain(links[0]);
+	expect(svg!.svg).toContain('src="data:image/png;base64,');
+	const png = await pixels((await toPng(editor, root))!);
+	expect(near(png.at(png.width / 2, png.height / 2), [0x2f, 0x6b, 0xd8, 255])).toBe(true);
+	URL.revokeObjectURL(links[0]);
 });
 
 test('saving to a file hands the browser the whole document under the given name', async () => {

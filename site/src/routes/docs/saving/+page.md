@@ -58,6 +58,17 @@ const editor = new Editor({
 });
 ```
 
+A link can run out, or belong to one host. A document can keep your own name for a file instead:
+`upload` answers the name, and `resolve` says what it is shown from right now. An `upload` that
+answers `undefined` adds nothing, for a file you did not take.
+
+```ts
+const assets = {
+	upload: async (file) => `file:${await myFiles.add(file)}`,
+	resolve: (src) => myFiles.address(src.slice('file:'.length))
+};
+```
+
 ## Files and pictures out
 
 The page menu saves the board to a file and opens one again, and saves the page or the

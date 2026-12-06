@@ -40,31 +40,44 @@ const toDataUrl = (blob: Blob) =>
 		reader.readAsDataURL(blob);
 	});
 
+/** Text for inside the picture's own markup, which is XML: a quote in a font's name ends nothing. */
+const inXml = (text: string) =>
+	text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+
+const LINK = /url\(["']?([^"')]+)["']?\)/g;
+
 /** The page's style rules that the shapes use, with font files packed in as data. */
 async function collectStyles(): Promise<string> {
 	const rules: string[] = [];
-	const walk = (list: CSSRuleList) => {
+	// A rule names its files as seen from its own style sheet, not from the page.
+	const keep = (rule: CSSRule, base: string) =>
+		rules.push(
+			rule.cssText.replace(LINK, (whole, link: string) =>
+				/^(data:|#)/.test(link) ? whole : `url("${new URL(link, base).href}")`
+			)
+		);
+	const walk = (list: CSSRuleList, base: string) => {
 		for (const rule of list) {
-			if (rule instanceof CSSFontFaceRule) rules.push(rule.cssText);
+			if (rule instanceof CSSFontFaceRule) keep(rule, base);
 			else if ('cssRules' in rule && !(rule instanceof CSSStyleRule))
-				walk((rule as CSSGroupingRule).cssRules);
-			else if (/kd-|svelte-/.test(rule.cssText)) rules.push(rule.cssText);
+				walk((rule as CSSGroupingRule).cssRules, base);
+			else if (/kd-|svelte-/.test(rule.cssText)) keep(rule, base);
 		}
 	};
 	for (const sheet of document.styleSheets) {
 		try {
-			walk(sheet.cssRules);
+			walk(sheet.cssRules, sheet.href ?? document.baseURI);
 		} catch {
 			// A style sheet from another origin cannot be read: its rules are left out.
 		}
 	}
 	let css = rules.join('\n');
-	const links = [...new Set([...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]))];
+	const links = [...new Set([...css.matchAll(LINK)].map((m) => m[1]))];
 	for (const link of links) {
-		if (link.startsWith('data:')) continue;
+		if (/^(data:|#)/.test(link)) continue;
 		try {
-			const data = await toDataUrl(await (await fetch(link)).blob());
-			css = css.split(link).join(data);
+			const file = await fetch(link);
+			if (file.ok) css = css.split(link).join(await toDataUrl(await file.blob()));
 		} catch {
 			// A font that cannot be fetched falls back to the next one in the list.
 		}
@@ -114,6 +127,19 @@ export async function toSvg(
 			if (!kept.has(element.dataset.id ?? '')) element.remove();
 	}
 	copy.style.transform = `translate(${padding - bounds.x}px, ${padding - bounds.y}px)`;
+	// A picture drawn from an SVG loads nothing from an address: what is linked goes into it.
+	await Promise.all(
+		[...copy.querySelectorAll('img')].map(async (img) => {
+			const src = img.getAttribute('src');
+			if (!src || src.startsWith('data:')) return;
+			try {
+				const file = await fetch(new URL(src, document.baseURI));
+				if (file.ok) img.setAttribute('src', await toDataUrl(await file.blob()));
+			} catch {
+				// Without it the place stays empty, as it would anyway.
+			}
+		})
+	);
 
 	const computed = getComputedStyle(canvas);
 	const variables = VARIABLES.map((name) => `${name}: ${computed.getPropertyValue(name)};`).join(
@@ -124,8 +150,8 @@ export async function toSvg(
 	const html = new XMLSerializer().serializeToString(copy);
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
 <foreignObject width="100%" height="100%">
-<div xmlns="http://www.w3.org/1999/xhtml" style="position: relative; width: ${width}px; height: ${height}px; overflow: hidden; background: ${ground}; color-scheme: ${computed.colorScheme}; ${variables}">
-<style>${styles.replaceAll('<', '&lt;')}</style>
+<div xmlns="http://www.w3.org/1999/xhtml" style="position: relative; width: ${width}px; height: ${height}px; overflow: hidden; background: ${ground}; color-scheme: ${computed.colorScheme}; ${inXml(variables)}">
+<style>${inXml(styles)}</style>
 ${html}
 </div>
 </foreignObject>

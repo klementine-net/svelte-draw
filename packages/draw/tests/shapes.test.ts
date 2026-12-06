@@ -202,6 +202,25 @@ test('the eraser removes what it is dragged over, in one undo step; the highligh
 	assert.deepEqual([stroke.kind, stroke.props.highlight], ['draw', true]);
 });
 
+test('an image keeps its proportions, and the edge across from the pulled one stays', () => {
+	const editor = makeEditor();
+	const shape = editor.createShape({
+		kind: 'image',
+		x: 100,
+		y: 100,
+		props: { assetId: 'asset:cat', w: 400, h: 200 }
+	});
+	const pulled = (x: number, y: number, w: number, h: number) => {
+		const now = editor.util('image').resize(shape, { x, y, w, h }, { x: false, y: false });
+		return [now.x, now.y, now.props.w, now.props.h];
+	};
+	assert.deepEqual(pulled(100, 100, 800, 200), [100, 100, 800, 400]);
+	assert.deepEqual(pulled(100, 100, 400, 100), [100, 100, 200, 100]);
+	assert.deepEqual(pulled(300, 200, 200, 100), [300, 200, 200, 100]);
+	assert.deepEqual(pulled(0, 100, 500, 200), [0, 100, 500, 250]);
+	assert.deepEqual(pulled(100, 100, 1, 1).slice(2), [16, 8]);
+});
+
 test('images: a file becomes an asset and a shape; a copy carries the file; arrows get heads and words', async () => {
 	const editor = new Editor({
 		plugins: corePlugins,
@@ -223,7 +242,7 @@ test('images: a file becomes an asset and a shape; a copy carries the file; arro
 							mime: file.type,
 							w: 800,
 							h: 600,
-							src: await editor.assets.upload(file)
+							src: (await editor.assets.upload(file)) ?? ''
 						}
 					]
 				}

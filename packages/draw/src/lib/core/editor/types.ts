@@ -26,13 +26,21 @@ export interface EditorOptions {
 }
 
 /**
- * Where the files of a document are kept. `upload` stores a file and answers what an `<img>`
- * can show it from. The default keeps the file in the document itself, as a data URL: nothing
- * to set up, and it is saved and synced with the rest. An app with a file store of its own
- * (Convex storage, a bucket) passes an `upload` that puts the file there and answers its link.
+ * Where the files of a document are kept. The default keeps a file in the document itself, as a
+ * data URL: nothing to set up, and it is saved and synced with the rest. An app with a file store
+ * of its own (Convex storage, a bucket) passes one that puts the file there.
  */
 export interface AssetStore {
-	upload(file: Blob): Promise<string>;
+	/**
+	 * Stores a file and answers what the document keeps for it (an asset's `src`): its link, or the
+	 * app's own name for it. Undefined: it was not stored, and nothing is added to the document.
+	 */
+	upload(file: Blob): Promise<string | undefined>;
+	/**
+	 * What an `<img>` shows a kept `src` from, for a store whose documents keep names instead of
+	 * links. Undefined: the file is not there, and its place stays empty. Left out: `src` as it is.
+	 */
+	resolve?(src: string): string | undefined;
 }
 
 /** Someone else looking at the document: who, where their pointer is, what they have picked. */

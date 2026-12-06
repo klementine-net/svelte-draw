@@ -13,6 +13,8 @@ export type ImageShape = ShapeRecord<'image', ImageProps>;
 
 /** The longest side (page units) a new picture gets; larger files are shown smaller. */
 const MAX_SIDE = 560;
+/** No side gets shorter than this. */
+const MIN_SIDE = 8;
 
 /** A picture file's own size. Browser only. */
 async function pictureSize(file: Blob): Promise<{ w: number; h: number }> {
@@ -51,6 +53,7 @@ export class ImageShapeUtil extends ShapeUtil<ImageShape> {
 	override async fromFile(file: Blob) {
 		if (!file.type.startsWith('image/')) return undefined;
 		const [src, size] = await Promise.all([this.editor.assets.upload(file), pictureSize(file)]);
+		if (!src) return undefined;
 		const asset: AssetRecord = {
 			id: createId('asset'),
 			type: 'asset',
@@ -67,11 +70,21 @@ export class ImageShapeUtil extends ShapeUtil<ImageShape> {
 		};
 	}
 
+	/**
+	 * A picture keeps its proportions. The side that was pulled further decides how large it gets;
+	 * the edge across from the one that was pulled stays where it is.
+	 */
 	resize(shape: ImageShape, target: Box): ResizeResult<ImageShape> {
+		const { w, h } = shape.props;
+		const across = target.w / w;
+		const down = target.h / h;
+		const pulled = Math.abs(across - 1) >= Math.abs(down - 1) ? across : down;
+		const scale = Math.max(pulled, MIN_SIDE / Math.min(w, h));
+		const size = { w: w * scale, h: h * scale };
 		return {
-			x: target.x,
-			y: target.y,
-			props: { ...shape.props, w: Math.max(8, target.w), h: Math.max(8, target.h) }
+			x: target.x === shape.x ? target.x : target.x + target.w - size.w,
+			y: target.y === shape.y ? target.y : target.y + target.h - size.h,
+			props: { ...shape.props, ...size }
 		};
 	}
 }
