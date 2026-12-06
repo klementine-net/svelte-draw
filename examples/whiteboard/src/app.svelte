@@ -12,6 +12,14 @@
 
 	const editor = new Editor({ plugins: defaultPlugins });
 
+	// The first board's picture: hills under a sun, drawn for the demo.
+	const HILLS = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+<rect width="240" height="160" fill="#dbeafe"/>
+<circle cx="182" cy="46" r="22" fill="#fbbf24"/>
+<path d="M0 112 C50 70 96 72 140 104 S210 92 240 80 V160 H0 Z" fill="#86c58f"/>
+<path d="M0 136 C64 108 120 116 170 132 S226 128 240 122 V160 H0 Z" fill="#4f9d69"/>
+</svg>`;
+
 	// A first picture for a board that was never saved, made the way a script would: through
 	// the editor, not through the UI. `Whiteboard` calls it once; after that the board is whatever
 	// was drawn on it, kept in this browser and shared with its other tabs.
@@ -96,6 +104,25 @@
 			rotation: -0.12,
 			props: { geo: 'cloud', w: 220, h: 130, text: 'Turn me' },
 			style: { color: 'violet', fill: 'tint', look: 'dashed' }
+		});
+		// A picture is two records: the file (an asset, here kept in the document as a data URL)
+		// and the shape that shows it.
+		editor.store.put([
+			{
+				id: 'asset:first-picture',
+				type: 'asset',
+				name: 'Hills.svg',
+				mime: 'image/svg+xml',
+				w: 240,
+				h: 160,
+				src: `data:image/svg+xml,${encodeURIComponent(HILLS)}`
+			}
+		]);
+		editor.createShape({
+			kind: 'image',
+			x: 432,
+			y: 544,
+			props: { assetId: 'asset:first-picture', w: 165, h: 110 }
 		});
 		editor.createShape({
 			kind: 'text',
