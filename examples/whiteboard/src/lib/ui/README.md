@@ -23,7 +23,7 @@ It needs `bits-ui` (menus, hints and bars that work with a keyboard) and `phosph
 | File                  | What                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `whiteboard.svelte`   | the canvas with every control in its corner, and the phone arrangement                                        |
-| `draw-toolbar.svelte` | the tools of the plugins, grouped, then undo and redo                                                         |
+| `draw-toolbar.svelte` | the tools of the plugins, grouped, their buttons (Image), then undo and redo                                  |
 | `style-panel.svelte`  | the look of what is selected: colour, fill, size, line, type, opacity; `collapsed` folds it behind one button |
 | `page-menu.svelte`    | the pages, and saving to a file or a picture                                                                  |
 | `zoom-control.svelte` | out, the zoom in percent, in, show everything                                                                 |

@@ -69,6 +69,9 @@ const assets = {
 };
 ```
 
+An image keeps its proportions when it is resized. If its file does not load, it shows its
+empty place instead of the browser's broken picture.
+
 ## Files and pictures out
 
 The page menu saves the board to a file and opens one again, and saves the page or the
@@ -83,7 +86,8 @@ const png = await toPng(editor, canvasElement, { ids: editor.selection.peek() })
 ```
 
 A picture is made from what is on the screen, so it looks exactly like the canvas, fonts
-included. A picture loaded from another website can be missing from it.
+included. Images whose files are kept elsewhere go into it too; one from a website that does not
+allow that is left out.
 
 ## Documents from older versions
 

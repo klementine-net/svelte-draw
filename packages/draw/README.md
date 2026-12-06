@@ -184,7 +184,8 @@ reorder at once). `tests/store.test.ts` runs two editors against each other this
   server's would be two more. Who else is there (`editor.peers`: pointer, selection, laser)
   travels on the same channel and is never in the document.
 - **Files** are asset records; a shape holds the asset's id. `editor.assets.upload(file)`
-  decides where a file goes (by default into the document, as a data URL).
+  decides where a file goes (by default into the document, as a data URL); `resolve`, if given,
+  says what a stored name is shown from, so a document can keep an app's own names for files.
 - **Pages** are records; `editor.setPage` shows another one. Shapes hang on a page through
   `parentId`.
 - **What other kinds can say about themselves** on their `ShapeUtil`: `fromText` and

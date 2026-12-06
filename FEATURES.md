@@ -14,20 +14,20 @@ was checked, and nobody has worked on a board with this for a day yet.
 
 ## Shapes
 
-| Feature              | Draw   | What is there, what is missing                                                                                                                 |
-| -------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Freehand drawing     | Yes    | Pen pressure, hand-drawn stroke (`perfect-freehand`).                                                                                          |
-| Highlighter          | Yes    | Key M.                                                                                                                                         |
-| Geometric shapes     | Yes    | 19 kinds. Eight are in the toolbar; the others are made from code (`geoTool('octagon')`).                                                      |
-| Text inside shapes   | Partly | Double click and type; left, centre, right and top, middle, bottom. Plain text; the shape does not grow with it.                               |
-| Text                 | Yes    | Key T. As wide as its words, or wrapping once resized. Resizing does not scale the type.                                                       |
-| Arrows               | Partly | Straight, bent or right-angled, attached to shapes, with words, a head at either end. Missing: a chosen point on the shape, other head styles. |
-| Lines                | Partly | Two ends and a bend. Missing: more than two points.                                                                                            |
-| Sticky notes         | Partly | In the package now (key N), text shrinks to fit. Missing: the buttons that add the next note beside one.                                       |
-| Frames               | Yes    | Hold shapes, cut them off, have a name, sit in other frames. Missing: fit to content.                                                          |
-| Groups               | Yes    | Ctrl G, Ctrl Shift G; double click steps in.                                                                                                   |
-| Images               | Partly | Drop, paste or pick a file. Missing: crop, animated pictures are shown as they are, no video files.                                            |
-| Bookmarks and embeds | Partly | A pasted web address becomes a link card; YouTube and Vimeo addresses a player. Missing: page titles and previews, players for other sites.    |
+| Feature              | Draw   | What is there, what is missing                                                                                                                                                                                                    |
+| -------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Freehand drawing     | Yes    | Pen pressure, hand-drawn stroke (`perfect-freehand`).                                                                                                                                                                             |
+| Highlighter          | Yes    | Key M.                                                                                                                                                                                                                            |
+| Geometric shapes     | Yes    | 19 kinds. Eight are in the toolbar; the others are made from code (`geoTool('octagon')`).                                                                                                                                         |
+| Text inside shapes   | Partly | Double click and type; left, centre, right and top, middle, bottom. Plain text; the shape does not grow with it.                                                                                                                  |
+| Text                 | Yes    | Key T. As wide as its words, or wrapping once resized. Resizing does not scale the type.                                                                                                                                          |
+| Arrows               | Partly | Straight, bent or right-angled, attached to shapes, with words, a head at either end. Missing: a chosen point on the shape, other head styles.                                                                                    |
+| Lines                | Partly | Two ends and a bend. Missing: more than two points.                                                                                                                                                                               |
+| Sticky notes         | Partly | In the package now (key N), text shrinks to fit. Missing: the buttons that add the next note beside one.                                                                                                                          |
+| Frames               | Yes    | Hold shapes, cut them off, have a name, sit in other frames. Missing: fit to content.                                                                                                                                             |
+| Groups               | Yes    | Ctrl G, Ctrl Shift G; double click steps in.                                                                                                                                                                                      |
+| Images               | Partly | Drop, paste or pick a file (the toolbar's Image button). An image keeps its proportions when resized; one whose file does not load shows its empty place. Missing: crop, animated pictures are shown as they are, no video files. |
+| Bookmarks and embeds | Partly | A pasted web address becomes a link card; YouTube and Vimeo addresses a player. Missing: page titles and previews, players for other sites.                                                                                       |
 
 ## Tools and editing
 
@@ -81,30 +81,31 @@ was checked, and nobody has worked on a board with this for a day yet.
 
 ## Data and platform
 
-| Feature                                 | Draw   | What is there, what is missing                                                                                                                         |
-| --------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Reactive store, diffs, history          | Yes    |                                                                                                                                                        |
-| Own shapes and tools                    | Yes    | A plugin is a list of classes.                                                                                                                         |
-| Bindings                                | Partly | A line keeps its ties in itself (`ties`, `retie` on a util). Missing: ties as records of their own, which a plugin could add kinds of.                 |
-| Storage in the browser                  | Yes    | `persist` with `indexedDbStorage`: IndexedDB, written record by record.                                                                                |
-| Sync across tabs                        | Yes    | Same key: tabs of one browser stay in step.                                                                                                            |
-| Cursors of others                       | Partly | Pointer, selection and laser of the other tabs, with the name from `persist`'s `user`. Missing: following someone, cursor chat.                        |
-| Collaboration over a server             | No     | The seam is a `Channel` (post and listen); tabs use it today. A Convex channel and storage are not written: they need a deployed backend.              |
-| Checking and migrating stored documents | Partly | A version is saved with every document, bad records are left out on load, `migrate` is the place for steps. No step exists yet.                        |
-| Save and load files                     | Yes    | Page menu: save to a file, open a file.                                                                                                                |
-| Export                                  | Partly | Page menu: save as a picture (PNG of the page or the selection); `toSvg`, `toPng` in code. Pictures from other websites may be left out of it.         |
-| Assets                                  | Yes    | `AssetStore` with one method, `upload`. By default a file stays in the document as a data URL.                                                         |
-| Hooks before and after a change         | Partly | After: `store.listen`. Before: none.                                                                                                                   |
-| Replacing parts of the UI               | Yes    | The library brings no controls: `Canvas` takes yours as its children, and `around` its surface (a menu's trigger). The example has a full set to copy. |
-| Helpers for AI agents                   | No     |                                                                                                                                                        |
-| Licence                                 | MIT    | Free to use, change and ship, in commercial products too.                                                                                              |
+| Feature                                 | Draw   | What is there, what is missing                                                                                                                                                                      |
+| --------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reactive store, diffs, history          | Yes    |                                                                                                                                                                                                     |
+| Own shapes and tools                    | Yes    | A plugin is a list of classes.                                                                                                                                                                      |
+| Bindings                                | Partly | A line keeps its ties in itself (`ties`, `retie` on a util). Missing: ties as records of their own, which a plugin could add kinds of.                                                              |
+| Storage in the browser                  | Yes    | `persist` with `indexedDbStorage`: IndexedDB, written record by record.                                                                                                                             |
+| Sync across tabs                        | Yes    | Same key: tabs of one browser stay in step.                                                                                                                                                         |
+| Cursors of others                       | Partly | Pointer, selection and laser of the other tabs, with the name from `persist`'s `user`. Missing: following someone, cursor chat.                                                                     |
+| Collaboration over a server             | No     | The seam is a `Channel` (post and listen); tabs use it today. A Convex channel and storage are not written: they need a deployed backend.                                                           |
+| Checking and migrating stored documents | Partly | A version is saved with every document, bad records are left out on load, `migrate` is the place for steps. No step exists yet.                                                                     |
+| Save and load files                     | Yes    | Page menu: save to a file, open a file.                                                                                                                                                             |
+| Export                                  | Partly | Page menu: save as a picture (PNG of the page or the selection); `toSvg`, `toPng` in code. Images whose files are kept elsewhere go into it; one from a website that does not allow it is left out. |
+| Assets                                  | Yes    | `AssetStore`: `upload` stores a file, `resolve` (optional) says what a stored name is shown from. By default a file stays in the document as a data URL.                                            |
+| Hooks before and after a change         | Partly | After: `store.listen`. Before: none.                                                                                                                                                                |
+| Replacing parts of the UI               | Yes    | The library brings no controls: `Canvas` takes yours as its children, and `around` its surface (a menu's trigger). The example has a full set to copy.                                              |
+| Helpers for AI agents                   | No     |                                                                                                                                                                                                     |
+| Licence                                 | MIT    | Free to use, change and ship, in commercial products too.                                                                                                                                           |
 
 ## Decisions made while building
 
 1. **Files stay in the document by default.** An image is kept as a data URL in an asset
    record, so it is saved, synced and exported with everything else and needs no server. It
    makes documents large. An app passes `assets: { upload }` to the editor to keep files
-   elsewhere (Convex file storage); nothing else changes.
+   elsewhere (Convex file storage), and `resolve` to keep its own names for them instead of
+   links; nothing else changes.
 2. **Saving is IndexedDB plus a channel between tabs**, behind two small interfaces
    (`DocumentStorage`, `Channel`). A Convex version implements the same two.
 3. **Pictures are made from the screen** (the shapes' own elements inside an SVG), so a

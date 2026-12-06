@@ -64,6 +64,15 @@
 			>{`const plugins = [...defaultPlugins, dotPlugin];
 const editor = new Editor({ plugins });`}</code
 		></pre>
+	<p>
+		A plugin can also bring buttons that do something at once instead of picking a tool:
+		<code>actions</code>, each with an <code>id</code>, a <code>label</code>, an <code>icon</code>
+		and what it does (<code>run(editor)</code>). The built-in image plugin has one, Image, which
+		opens the file picker; a toolbar reads them beside the tools.
+	</p>
+	<pre class="code"><code
+			>{`actions: [{ id: 'image', label: 'Image', icon: ImageSquare, run: (editor) => pickFiles(editor) }]`}</code
+		></pre>
 
 	<h2>More a kind can say</h2>
 	<p>
