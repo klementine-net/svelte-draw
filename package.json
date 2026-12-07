@@ -13,7 +13,7 @@
 		"check": "pnpm --filter @klementine/svelte-draw build && pnpm -r run check",
 		"test": "pnpm -r run test",
 		"test:browser": "pnpm --filter @klementine/svelte-draw build && pnpm -r --workspace-concurrency=1 run test:browser",
-		"lint": "pnpm --filter @klementine/svelte-draw build && prettier --check . '!packages' '!examples' && pnpm -r run lint",
+		"lint": "pnpm --filter @klementine/svelte-draw build && prettier --check . '!packages' '!examples' && eslint . && pnpm -r run lint",
 		"format": "pnpm --filter @klementine/svelte-draw build && prettier --write . '!packages' '!examples' && pnpm -r run format",
 		"build": "pnpm -r run build"
 	},
