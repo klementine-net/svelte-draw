@@ -1,9 +1,0 @@
-{
-	"extends": "$app/tsconfig",
-	"include": ["src", "*"],
-	"compilerOptions": {
-		"strict": true,
-		"allowImportingTsExtensions": true,
-		"types": ["$app/types", "node"]
-	}
-}

@@ -1,8 +1,7 @@
-# svelte-draw, the example apps built on it, and its documentation website.
+# svelte-draw and the example apps built on it.
 packages:
   - 'packages/*'
   - 'examples/*'
-  - 'site'
 
 # pnpm 11 refuses dependency build scripts unless they are listed here.
 allowBuilds:

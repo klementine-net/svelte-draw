@@ -28,7 +28,7 @@ Read README.md first (the two layers, the five ideas, what is not built).
   what it needs from the canvas is a prop or a snippet (`around`), never an import of a
   component library.
 - **Shipped built, like any Svelte library**: `pnpm build` (svelte-package, then publint)
-  writes `dist`, and the demo, the site and every app use that. Source imports keep `.ts`;
+  writes `dist`, and the demo and every app use that. Source imports keep `.ts`;
   the build rewrites them to `.js`. Nothing reaches into `dist` by path.
 - **Two entries.** `src/lib/core.ts` is the engine alone (`@klementine/svelte-draw/core`).
   `src/lib/index.ts` is the main one (`@klementine/svelte-draw`): the Svelte layer, plus the

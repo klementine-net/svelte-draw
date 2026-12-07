@@ -5,7 +5,7 @@ pictures and links, group, frame, turn, snap, copy and paste, undo, on several p
 the document in the browser, shows the same board in every open tab and saves pictures and files.
 Shapes and tools are plugins, so the same engine can be a whiteboard today and a design tool later.
 
-![The svelte-draw demo: a hand-drawn rectangle with an arrow to a blue circle, sticky notes in four colours, a star, a cloud and a picture of hills, with the page menu, the style panel, the toolbar and a small map around them](site/static/board.png)
+![The svelte-draw demo: a hand-drawn rectangle with an arrow to a blue circle, sticky notes in four colours, a star, a cloud and a picture of hills, with the page menu, the style panel, the toolbar and a small map around them](docs/static/board.png)
 
 > [!WARNING]
 > **Early development.** Draw works, and it is young. Its API will change between releases
@@ -59,7 +59,7 @@ browser, is listed at the end of [FEATURES.md](FEATURES.md).
 | --------------------- | ------------------------------------------------------------------------------------ |
 | `packages/draw`       | the library, `@klementine/svelte-draw`: the engine and its Svelte layer. Start there |
 | `examples/whiteboard` | the demo: a whiteboard kept in the browser, with a full set of controls to copy      |
-| `site`                | the documentation website, with live canvases                                        |
+| `docs`                | the documentation: its pages and live canvases, shown at docs.klementine.net         |
 
 How it is built, how to write a plugin and the collaboration seam: `packages/draw/README.md`.
 
@@ -70,16 +70,16 @@ Node 24 and pnpm 11. Everything in this repository installs from npm.
 ```sh
 pnpm install
 pnpm dev      # the demo, on http://localhost:5196
-pnpm dev:site # the documentation site, on http://localhost:5197
 pnpm check && pnpm test && pnpm lint
 pnpm test:browser  # the canvas and the controls, in the Chrome installed on the machine
 ```
 
-The demo and the site use the library as it ships: built, in `packages/draw/dist`. `pnpm dev`,
-`check` and `lint` build it first, and `pnpm dev` rebuilds it on every change.
+The demo uses the library as it ships: built, in `packages/draw/dist`. `pnpm dev`, `check` and
+`lint` build it first, and `pnpm dev` rebuilds it on every change.
 
-`scripts/publish-site.sh` builds the documentation site (`site/`, its design in
-`site/DESIGN.md`) and the demo, and publishes both to GitHub Pages.
+The documentation is the folder `docs/`: its pages, the examples that run in them and a
+manifest, by the standard of [docs.klementine.net](https://docs.klementine.net). That site
+builds and shows them, with the demo, from the package as it is on npm.
 
 ## Credits
 

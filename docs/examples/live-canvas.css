@@ -1,0 +1,16 @@
+/*
+ * The canvases in the site's look: its paper, ink, lines and typeface, and a handwriting of
+ * their own. Colour appears only in what is drawn on them.
+ */
+:root {
+	--kd-font-hand: 'Caveat', 'Bradley Hand', cursive;
+}
+
+.kd-root {
+	--kd-ground: var(--paper);
+	--kd-ink: var(--ink);
+	--kd-line: var(--line-strong);
+	--kd-layer: var(--layer);
+	--kd-select: var(--ink);
+	--kd-font-sans: var(--font-sans);
+}

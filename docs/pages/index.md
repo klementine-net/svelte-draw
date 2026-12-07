@@ -1,5 +1,5 @@
 <script>
-	import EarlyNotice from '#lib/components/early-notice.svelte';
+	import { Notice } from '#docs';
 </script>
 
 svelte-draw is an infinite canvas for Svelte: the engine of a whiteboard, and the parts to
@@ -12,7 +12,7 @@ Shapes and tools are plugins, also the ones that come with it. So the same engin
 whiteboard today and a design tool later, and a kind of shape your app needs is a class and a
 Svelte component, not a fork.
 
-<EarlyNotice />
+<Notice />
 
 ## What it is made of
 

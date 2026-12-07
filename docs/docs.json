@@ -1,0 +1,104 @@
+{
+	"$schema": "https://docs.klementine.net/schema/docs.schema.json",
+	"standard": 1,
+	"name": "svelte-draw",
+	"tagline": "An infinite canvas for Svelte.",
+	"description": "A whiteboard engine for Svelte: draw, write, connect shapes with arrows, add pictures, on several pages, kept in the browser and in step across tabs. Shapes and tools are plugins.",
+	"package": "@klementine/svelte-draw",
+	"repository": "https://github.com/klementine-net/svelte-draw",
+	"license": "MIT",
+	"icon": "static/favicon.svg",
+	"notice": {
+		"title": "Early development",
+		"text": "Draw works, and it is young. Its API will change between releases without notice, and parts of it are little tested. Pin the version you install, and check [what is built](docs/features/) before you rely on a part of it."
+	},
+	"home": {
+		"lead": "Draw, write, connect shapes with arrows, add pictures, on as many pages as you like. A plain TypeScript engine with a Svelte layer on top, and every shape and tool is a plugin.",
+		"start": "start",
+		"example": "examples/home.svelte",
+		"caption": "This board is the library itself, running in the page. Nothing you draw here is kept.",
+		"sections": "home.md"
+	},
+	"navigation": [
+		{
+			"title": "Start",
+			"pages": [
+				{
+					"path": "",
+					"title": "Introduction",
+					"summary": "What Draw is, what it can do, and where it stands."
+				},
+				{
+					"path": "start",
+					"title": "Getting started",
+					"summary": "From installing it to a canvas on your own page, and where its controls come from."
+				}
+			]
+		},
+		{
+			"title": "Guides",
+			"pages": [
+				{
+					"path": "concepts",
+					"title": "How it is built",
+					"summary": "The two layers and the five ideas everything else rests on."
+				},
+				{
+					"path": "scripting",
+					"title": "Driving the editor",
+					"summary": "Everything a person does on the canvas, done from code."
+				},
+				{
+					"path": "plugins",
+					"title": "Writing a plugin",
+					"summary": "A kind of shape of your own, its tool, its picture and its place in the toolbar."
+				},
+				{
+					"path": "saving",
+					"title": "Saving and sharing",
+					"summary": "Keeping a board, keeping tabs in step, and files, pictures and other people."
+				},
+				{
+					"path": "styling",
+					"title": "Look and controls",
+					"summary": "A shape's styles, the canvas's colours, and controls of your own around it."
+				}
+			]
+		},
+		{
+			"title": "Reference",
+			"pages": [
+				{
+					"path": "reference",
+					"title": "API",
+					"summary": "The editor's methods, the hooks of a kind of shape, and the components."
+				},
+				{
+					"path": "features",
+					"title": "What is built",
+					"summary": "Every feature: built, partly built or missing.",
+					"from": "FEATURES.md"
+				}
+			]
+		}
+	],
+	"api": [
+		{
+			"id": "Editor",
+			"class": "Editor",
+			"file": "packages/draw/src/lib/core/editor.ts",
+			"sections": true,
+			"firstSection": "State"
+		},
+		{ "id": "ShapeUtil", "class": "ShapeUtil", "file": "packages/draw/src/lib/core/shape-util.ts" },
+		{ "id": "StateNode", "class": "StateNode", "file": "packages/draw/src/lib/core/state-node.ts" },
+		{ "id": "components", "components": true, "file": "packages/draw/src/lib/index.ts" }
+	],
+	"demo": { "app": "examples/whiteboard" },
+	"dependencies": [
+		"bits-ui",
+		"phosphor-svelte",
+		"@fontsource/caveat",
+		"@fontsource/instrument-sans"
+	]
+}

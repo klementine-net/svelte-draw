@@ -1,4 +1,8 @@
 <script lang="ts">
+	import '@fontsource/caveat/600.css';
+	import '@klementine/svelte-draw/draw.css';
+	import 'svelte-draw-example-whiteboard/ui.css';
+	import './live-canvas.css';
 	import type { Snippet } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { box, Canvas, type DrawSveltePlugin, type Editor } from '@klementine/svelte-draw';
