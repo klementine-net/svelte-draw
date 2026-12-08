@@ -37,9 +37,6 @@ The library provides the canvas and the logic; the toolbar, the panels and the m
 your own design. Build them on the editor, or adapt the set in the repository's
 [whiteboard example](https://github.com/klementine-net/svelte-draw/tree/main/examples/whiteboard/src/lib/ui).
 
-svelte-draw is built with AI: its code, tests and documentation are written by AI coding agents
-(Claude Code), directed by its author.
-
 ## How it is built
 
 Two layers. The core never imports Svelte.
@@ -193,6 +190,11 @@ reorder at once). `tests/store.test.ts` runs two editors against each other this
   right-click menu), `rotate`, `onEditEnd`. The editor asks; it never names a kind.
 - **Pictures** (`svelte/export.ts`): `toSvg` and `toPng` copy the shapes' elements into an
   SVG with their styles and fonts packed in.
+
+## Built with AI
+
+Draw's code, tests and documentation are written by AI coding agents (Claude Code), directed
+by the project's maintainers.
 
 ## Credits
 
