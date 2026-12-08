@@ -14,8 +14,7 @@ Shapes and tools are plugins, so the same engine can be a whiteboard today and a
 
 **Documentation:** <https://docs.klementine.net/svelte-draw/>, with a board to draw on and
 examples that run. **Demo:** <https://docs.klementine.net/svelte-draw/demo/>. Both keep what
-you draw in your own browser: no drawing is sent anywhere. The two sites count visits with
-Cloudflare Web Analytics, without cookies.
+you draw in your own browser: no drawing is sent anywhere.
 
 ## Install
 
@@ -61,7 +60,8 @@ browser, is listed at the end of [FEATURES.md](FEATURES.md).
 | `examples/whiteboard` | the demo: a whiteboard kept in the browser, with a full set of controls to copy      |
 | `docs`                | the documentation: its pages and live canvases, shown at docs.klementine.net         |
 
-How it is built, how to write a plugin and the collaboration seam: `packages/draw/README.md`.
+How it is built, how to write a plugin and the collaboration seam:
+[`packages/draw/README.md`](packages/draw/README.md).
 
 ## Develop
 
