@@ -28,7 +28,6 @@
 	--wb-tip: var(--wb-light, #2a2b2d) var(--wb-dark, #2e2b26);
 	--wb-tip-ink: var(--wb-light, #f5f3ec) var(--wb-dark, #f2efe7);
 	--wb-field: var(--wb-light, #ebe7de) var(--wb-dark, #151412);
-	--wb-field-shade: var(--wb-light, rgb(36 35 29 / 0.1)) var(--wb-dark, rgb(0 0 0 / 0.38));
 
 	--wb-size: 36px; /* a control: its width and height */
 	--wb-row: 32px; /* a row of a menu */
@@ -53,7 +52,8 @@
 	}
 }
 
-/* A bar: a pill that floats on the canvas, with round controls in a row. */
+/* A bar: a pill that floats on the canvas, with round controls in a row. The controls are flat
+   (a tint when hovered or picked); only what floats over the board casts a shadow. */
 .wb-bar {
 	display: inline-flex;
 	align-items: center;
@@ -324,15 +324,15 @@
 	border: 0;
 	border-radius: 14px;
 	background: var(--wb-field);
-	box-shadow:
-		inset 0 1px 2px var(--wb-field-shade),
-		inset 0 0 0 1px var(--wb-ink);
+	/* Flat: a fill and one fine line inside it; focus recolours the line. */
+	box-shadow: inset 0 0 0 1px var(--wb-line);
 	color: var(--wb-ink);
 	font: inherit;
 	font-size: 16px;
 	line-height: 24px;
 }
 .wb-field:focus-visible {
+	box-shadow: inset 0 0 0 1px var(--wb-ink);
 	outline: 3px solid color-mix(in srgb, var(--wb-ink) 16%, transparent);
 	outline-offset: 0;
 }
